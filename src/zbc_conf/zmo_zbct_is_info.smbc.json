@@ -1,0 +1,41 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Integration Suite Kullanıcı Adı Şifre Ba bakımını",
+    "originalLanguage": "tr",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "serviceConfiguration": {
+    "serviceBinding": "ZUI_ZBCT_IS_INFO_O4",
+    "serviceName": "ZUI_ZBCT_IS_INFO_O4",
+    "serviceVersion": "0001",
+    "rootEntitySet": "zbct_is_infos",
+    "name": "Integration Suite Kullanıcı Adı Şifre Ba",
+    "transportObject": "ZTO_ZBCT_IS_INFOT",
+    "configurationGroup": "",
+    "skipRootEntity": true
+  },
+  "appConfiguration": {
+    "listReport": {},
+    "objectPages": [
+      {
+        "entitySet": "zbct_is_infos",
+        "variantManagement": "control",
+        "showTransportSelectionStrip": true
+      }
+    ],
+    "tableSettings": [
+      {
+        "entitySet": "zbct_is_info",
+        "tableType": "gridTable",
+        "selectionMode": "single",
+        "selectAll": true,
+        "rowCountMode": "auto",
+        "frozenColumnCount": 1,
+        "creationModeName": "inlineCreationRows",
+        "createAtEnd": true,
+        "widthIncludingColumnHeader": true
+      }
+    ]
+  }
+}

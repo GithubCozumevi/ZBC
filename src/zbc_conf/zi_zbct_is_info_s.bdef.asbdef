@@ -1,0 +1,88 @@
+managed with additional save implementation in class ZBP_I_ZBCT_IS_INFO unique;
+strict;
+with draft;
+define behavior for ZI_zbct_is_info_S alias zbct_is_infos
+draft table ZBCT_IS_INFO_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+{
+  field ( readonly )
+   SingletonID;
+
+  field ( features : instance )
+   TransportRequestID;
+
+  field ( notrigger )
+   SingletonID,
+   LastChangedAtMax;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit with additional implementation;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _zbct_is_info { create ( features : instance ); with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT
+  {
+    create;
+    update;
+  }
+
+  side effects
+  {
+    action SelectCustomizingTransptReq affects
+        $self;
+  }
+
+}
+
+define behavior for ZI_zbct_is_info alias zbct_is_info ##UNMAPPED_FIELD
+persistent table ZBCT_IS_INFO
+draft table ZBCT_IS_INFO_D
+lock dependent by _zbct_is_infos
+authorization dependent by _zbct_is_infos
+{
+  field ( mandatory : create )
+   SysId;
+
+  field ( readonly )
+   SingletonID;
+
+  field ( readonly : update )
+   SysId;
+
+  field ( notrigger )
+   SingletonID;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) Copy parameter ZD_zbct_is_info [1];
+
+  mapping for ZBCT_IS_INFO
+  {
+    SysId = SYS_ID;
+    Username = USERNAME;
+    Password = PASSWORD;
+  }
+
+  association _zbct_is_infos { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT
+  {
+    create;
+    update;
+    delete;
+  }
+
+}

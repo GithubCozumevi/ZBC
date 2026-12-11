@@ -1,0 +1,51 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'zbct_is_info', 
+    typeNamePlural: 'zbct_is_infos', 
+    title: {
+      type: #STANDARD, 
+      label: 'Integration Suite Kullanıcı Adı Şifre Ba', 
+      value: 'SysId'
+    }
+  }
+}
+annotate view ZI_zbct_is_info with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'Copy', 
+    label: 'Seçilen girişi kopyala', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'ZI_zbct_is_info', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Integration Suite Kullanıcı Adı Şifre Ba', 
+    position: 1 
+  } ]
+  SysId;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  Username;
+  
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  @UI.lineItem: [ {
+    position: 3 
+  } ]
+  Password;
+}

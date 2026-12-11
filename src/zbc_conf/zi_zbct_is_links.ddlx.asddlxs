@@ -1,0 +1,43 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'zbct_is_links', 
+    typeNamePlural: 'zbct_is_linkss', 
+    title: {
+      type: #STANDARD, 
+      label: 'IS Eşleştirme Linkleri', 
+      value: 'BusinessKey'
+    }
+  }
+}
+annotate view ZI_zbct_is_links with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'Copy', 
+    label: 'Seçilen girişi kopyala', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'ZI_zbct_is_links', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'IS Eşleştirme Linkleri', 
+    position: 1 
+  } ]
+  BusinessKey;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  Link;
+}

@@ -1,0 +1,5 @@
+@ObjectModel.leadingEntity.name: 'ZI_zbct_is_links_S'
+define service ZUI_ZBCT_IS_LINKS {
+  expose ZI_ZBCT_IS_LINKS_S as zbct_is_linkss;
+  expose ZI_ZBCT_IS_LINKS as zbct_is_links;
+}

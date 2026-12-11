@@ -1,0 +1,5 @@
+@ObjectModel.leadingEntity.name: 'ZI_zbct_is_info_S'
+define service ZUI_ZBCT_IS_INFO {
+  expose ZI_ZBCT_IS_INFO_S as zbct_is_infos;
+  expose ZI_ZBCT_IS_INFO as zbct_is_info;
+}

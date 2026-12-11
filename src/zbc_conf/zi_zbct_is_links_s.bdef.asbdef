@@ -1,0 +1,87 @@
+managed with additional save implementation in class ZBP_I_ZBCT_IS_LINKS unique;
+strict;
+with draft;
+define behavior for ZI_zbct_is_links_S alias zbct_is_linkss
+draft table ZBCT_IS_LINKS_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+{
+  field ( readonly )
+   SingletonID;
+
+  field ( features : instance )
+   TransportRequestID;
+
+  field ( notrigger )
+   SingletonID,
+   LastChangedAtMax;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit with additional implementation;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _zbct_is_links { create ( features : instance ); with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT
+  {
+    create;
+    update;
+  }
+
+  side effects
+  {
+    action SelectCustomizingTransptReq affects
+        $self;
+  }
+
+}
+
+define behavior for ZI_zbct_is_links alias zbct_is_links ##UNMAPPED_FIELD
+persistent table ZBCT_IS_LINKS
+draft table ZBCT_IS_LINKS_D
+lock dependent by _zbct_is_linkss
+authorization dependent by _zbct_is_linkss
+{
+  field ( mandatory : create )
+   BusinessKey;
+
+  field ( readonly )
+   SingletonID;
+
+  field ( readonly : update )
+   BusinessKey;
+
+  field ( notrigger )
+   SingletonID;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) Copy parameter ZD_zbct_is_links [1];
+
+  mapping for ZBCT_IS_LINKS
+  {
+    BusinessKey = BUSINESS_KEY;
+    Link = LINK;
+  }
+
+  association _zbct_is_linkss { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT
+  {
+    create;
+    update;
+    delete;
+  }
+
+}
